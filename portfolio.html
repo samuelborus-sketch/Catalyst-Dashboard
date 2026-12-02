@@ -271,71 +271,40 @@ tr.grp td{background:var(--alt);color:var(--tm);font-size:10px;letter-spacing:.1
 //  CONFIG — your holdings. Shares + avg cost are the base values;
 //  anything you edit in the app is saved on top of these in localStorage.
 // =====================================================================
-const SNAP_AT = '2026-11-17T18:40:00Z'; // snapshot used until live prices load
+const SNAP_AT = '2026-12-01T21:00:00Z'; // snapshot used until live prices load
 const REFRESH_SEC = 300;
 
 const HOLDINGS = [
- {t:'OKLO',name:'Oklo Inc.',theme:'Nuclear / AI Power',style:'Speculative',color:'#a3e635',shares:.96588,cost:19.93,
-  thesis:"A call option on small fast-fission powerhouses (Aurora) sold as power-as-a-service to data centers, industry and defense. If Oklo converts licensing into a first operating plant, its long pipeline of AI/data-center power demand could re-rate the business. Sized as a high-risk, high-optionality bet.",
-  wrong:"Licensing slips by years, fuel can't be secured, or cash runs low enough to force heavy dilution at depressed prices.",
-  catalysts:["Q3 reported 11/6 (EPS beat: −0.22 vs −0.26 est; stock +23%)","NRC licensing milestones for the first Aurora powerhouse","Customer offtake / data-center power agreements","Fuel (HALEU) supply and recycling progress"],
+// ---------- HELD in Robinhood ••7267 (Dec 1, 2026 close) ----------
+ {t:'NVDA',name:'NVIDIA',theme:'AI Chips',style:'Quality Growth',color:'#76b900',shares:1.097266,cost:157.30,
+  thesis:"Largest holding (17.7% at the Dec 1 close). NVIDIA sells most of the chips AI data centers run on. History: bought 11/12 as an earnings play (added 11/17, then 11/20 at $138.06), sold everything by 11/25 (1.627 sh at $168.43 on 11/23, 0.595 sh at $144.65 on 11/25), then bought back 1.097 sh at $157.30 on 12/1 as a long-term holding.",
+  wrong:"AI data-center spending slows, or custom chips from the big cloud companies take share and margins fall.",
+  catalysts:["Q4 FY27 results (~late Feb)","Big cloud companies' 2027 data-center spending plans","Export rules for chip sales to China"],
   risks:[
-   {title:"Regulatory / licensing delay",cat:"Regulatory",l:4,i:5,status:"open",mit:"Track NRC application milestones each quarter; DOE programs can offer parallel paths. Mine: small position, no adds until a concrete licensing milestone lands.",trip:"Material licensing setback or a multi-year slip in the first plant."},
-   {title:"Pre-revenue cash burn & dilution",cat:"Financial",l:4,i:4,status:"partial",mit:"Cash cushion from prior equity raises; watch quarterly burn vs cash. Expect dilution and size for it.",trip:"Runway under ~2 years without a funded plan."},
-   {title:"HALEU fuel supply",cat:"Operational",l:3,i:4,status:"open",mit:"Multiple sourcing paths (DOE material, recycling partnerships). Follow fuel agreements closely.",trip:"No secured fuel path for the first units."},
-   {title:"Sentiment & valuation swings",cat:"Market",l:5,i:3,status:"partial",mit:"Trades ~85% below its 52-week high, so much of the froth is gone. DCA only while the thesis is intact; never average down into a broken thesis.",trip:""}
+   {title:"Position above the proposed 15% cap",cat:"Portfolio",l:4,i:3,status:"open",mit:"At 17.7% it is over the 15% single-stock cap proposed on OracleofOmaha #78 (limits still proposed until board #7 settles). New money can go elsewhere to bring the weight down without selling.",trip:"Weight above 20%."},
+   {title:"AI spending slowdown",cat:"Industry",l:2,i:4,status:"partial",mit:"Big cloud companies are still raising AI budgets; watch their quarterly spending guidance.",trip:"Large customers cut data-center spending plans."},
+   {title:"Overlap with other AI holdings",cat:"Portfolio",l:3,i:2,status:"open",mit:"CBRS, SPXC and ATEN also depend on AI data-center spending, so a bad NVDA report can pull them down too.",trip:""}
   ]},
- {t:'CBRS',name:'Cerebras Systems',theme:'AI Compute',style:'Speculative',color:'#c084fc',shares:.41595,cost:88.40,
-  thesis:"Wafer-scale AI processors built for very fast inference: a genuinely different architecture from GPU clusters. Upside if inference demand keeps compounding and Cerebras widens its customer base and cloud inference service.",
-  wrong:"Revenue stays concentrated in a handful of buyers, or GPU / custom-silicon roadmaps erase the speed advantage.",
-  catalysts:["Q3 results (Thu 11/12, after close)","New cloud / enterprise inference customers","Post-IPO lock-up expiries","Next-gen Wafer Scale Engine launch"],
+ {t:'TTWO',name:'Take-Two Interactive',theme:'Video Games',style:'Quality Growth',color:'#ef4444',shares:.505901,cost:221.39,
+  thesis:"Video game publisher (Rockstar, 2K, Zynga). Grand Theft Auto VI (scheduled to launch Nov 19, 2026) should drive a step-change in revenue and cash flow, and the online mode (in-game currency, subscription) and a later PC release can keep it earning for a decade, as GTA V did. Two buys: 0.245 sh at $203.89 (11/17) and 0.261 sh at $237.85 (12/1).",
+  wrong:"GTA VI sells below expectations or the online mode comes late, and the rest of the business (NBA 2K, Zynga mobile) keeps weakening.",
+  catalysts:["GTA VI sales milestones","Timing of GTA VI online mode and in-game currency","Q3 FY27 results (~Feb 2, tentative)"],
   risks:[
-   {title:"Customer concentration",cat:"Business",l:4,i:5,status:"open",mit:"Historically concentrated in a single Middle East customer (G42). Track revenue mix every quarter. Mine: cap weight at ~10%.",trip:"Top customer >50% of revenue for another year with no diversification."},
-   {title:"Competition from NVIDIA & custom silicon",cat:"Competitive",l:4,i:4,status:"partial",mit:"Differentiated on inference latency and throughput; watch win rates, pricing and benchmark leadership.",trip:"Loses benchmark lead and major deals in the same year."},
-   {title:"Post-IPO volatility & lock-ups",cat:"Market",l:4,i:3,status:"partial",mit:"Already ~79% off its high. Avoid adding right before lock-up expiry windows.",trip:""},
-   {title:"Export controls / geopolitics",cat:"Regulatory",l:3,i:4,status:"open",mit:"Monitor US export policy toward key international customers.",trip:"Restrictions that block a major customer."}
+   {title:"GTA VI sales disappoint",cat:"Event",l:2,i:4,status:"open",mit:"Company guidance excludes pre-orders it called far above expectations; watch the first sales announcement.",trip:"FY27 bookings guidance cut."},
+   {title:"Online mode delayed",cat:"Execution",l:3,i:3,status:"open",mit:"Recurring revenue starts only when currency sales begin; GTA V's online mode made money for 12+ years.",trip:""},
+   {title:"Weak non-GTA business",cat:"Competitive",l:3,i:2,status:"open",mit:"NBA 2K and Zynga mobile are large but slower parts of revenue.",trip:""}
   ]},
- {t:'RKLB',name:'Rocket Lab',theme:'Space & Defense',style:'Speculative Growth',color:'#38bdf8',shares:0.62865,cost:59.09,
-  thesis:"The most credible end-to-end space company after SpaceX: Electron launch cadence plus a fast-growing Space Systems business (satellites, components). Neutron medium-lift is the big unlock for constellation and national-security launches.",
-  wrong:"Neutron is delayed for years or fails early flights, and Space Systems growth stalls.",
-  catalysts:["Q3 results (Mon 11/9, after close)","Neutron first launch","Defense / SDA contract awards","Electron launch cadence"],
+ {t:'GRMN',name:'Garmin',theme:'Wearables & Devices',style:'Quality Compounder',color:'#0ea5e9',shares:.415296,cost:288.95,
+  thesis:"Debt-free maker of GPS devices: fitness and outdoor watches (about two-thirds of revenue), marine electronics, aviation cockpits and car systems. Taking smartwatch share in a flat market (Omdia: ~15% of units in Q2 2026, up from 11%). Q3 2026 revenue +12% to a record $1.99B, operating income +34%, and full-year guidance raised twice (revenue ~$8.15B, pro forma EPS $10.80). Pays a quarterly dividend. Bought 12/1 at $288.95.",
+  wrong:"Watch demand cools once tariff refunds stop flattering margins, Apple and cheaper brands squeeze prices, or a Taiwan disruption hits production.",
+  catalysts:["Ex-dividend Dec 11 · $1.05/sh (pays 12/24)","Q4 results and 2027 guidance: ~Feb 17 (tentative)","CIRQA smart band sales (launched July 2026)"],
   risks:[
-   {title:"Neutron delay or failure",cat:"Execution",l:4,i:4,status:"open",mit:"Electron and Space Systems keep revenue flowing while Neutron develops. Mine: don't add on hype before a successful flight.",trip:"Neutron first flight slips again past next year."},
-   {title:"Valuation — unprofitable at ~9x book",cat:"Valuation",l:4,i:4,status:"partial",mit:"Already ~70% off its 52-week high; small position. Add only on execution, not price alone.",trip:""},
-   {title:"Cash burn & dilution",cat:"Financial",l:3,i:3,status:"partial",mit:"Has raised capital ahead of need; watch burn vs. backlog conversion.",trip:"Large equity raise at depressed prices."},
-   {title:"Launch failure",cat:"Operational",l:2,i:3,status:"mitigated",mit:"Electron has a long flight record; one failure is a setback, not fatal.",trip:""}
+   {title:"Margins helped by one-time tariff refunds",cat:"Financial",l:3,i:3,status:"open",mit:"Refunds of ~$21M (Q2) and ~$33M (Q3) boosted gross margin; guidance assumes no more. Judge 2027 margins without them.",trip:"Gross margin guide below ~59% for 2027."},
+   {title:"Swiss holding company, Taiwan production",cat:"Rules",l:2,i:3,status:"open",mit:"Run from Olathe, Kansas and files with the SEC like a US company, but the holding company is in Switzerland and most products are made in Taiwan. Sam to decide whether it fits the no-long-term-foreign rule.",trip:""},
+   {title:"Competition (Apple, Samsung, Whoop)",cat:"Competitive",l:3,i:3,status:"partial",mit:"Owns the serious-athlete niche; watch average selling prices and share data.",trip:"Fitness + Outdoor growth below 5% for two quarters."},
+   {title:"Auto OEM decline",cat:"Business",l:4,i:2,status:"open",mit:"Q3 Auto OEM revenue −20% as BMW volumes peak; small part of the company.",trip:""}
   ]},
- {t:'RDW',name:'Redwire',theme:'Space & Defense',style:'Speculative',color:'#60a5fa',shares:4.482005,cost:8.29,
-  thesis:"Picks-and-shovels on the space build-out (solar arrays, deployables, sensors, payloads) plus a defense and autonomy push. A cheap way to own space infrastructure if execution and margins improve.",
-  wrong:"Repeated earnings misses continue and the balance sheet forces dilution.",
-  catalysts:["Q3 results reported 11/4 (EPS beat: −0.06 vs −0.09 est)","Defense / autonomy contract wins","Margin improvement toward profitability"],
-  risks:[
-   {title:"Execution & margins",cat:"Execution",l:4,i:4,status:"open",mit:"Missed EPS estimates in 4 straight quarters through Q1 '26 before beating in Q2–Q3. Mine: need 2+ more clean quarters before adding.",trip:"Back to large misses / guidance cuts."},
-   {title:"Balance sheet & dilution",cat:"Financial",l:3,i:4,status:"open",mit:"Watch debt, cash and share count every quarter.",trip:"Large dilutive raise."},
-   {title:"Government budget & contract timing",cat:"Macro",l:3,i:3,status:"partial",mit:"Mix of civil, defense and commercial customers spreads timing risk.",trip:""},
-   {title:"Extreme volatility",cat:"Market",l:5,i:2,status:"partial",mit:"Position sized small; volatility is expected (−20% on 11/5).",trip:""}
-  ]},
- {t:'ACIW',name:'ACI Worldwide',theme:'Fintech / Payments',style:'Quality',color:'#2dd4bf',shares:.40124,cost:54.83,
-  thesis:"Mission-critical real-time payments software for banks, merchants and billers: sticky, recurring revenue that benefits from the shift to real-time and account-to-account payments. Near its 52-week high after a strong year.",
-  wrong:"Banks delay modernisation and the move to SaaS stalls, leaving lumpy license revenue as the main driver.",
-  catalysts:["Q3 reported 11/5 (EPS 0.54 vs 0.58 est)","Real-time payments adoption","SaaS / cloud migration of customers"],
-  risks:[
-   {title:"Lumpy license revenue / misses",cat:"Business",l:3,i:3,status:"partial",mit:"Multi-year contracts give visibility; judge on full-year, not quarters. Q3 was a small miss.",trip:"Full-year guide cut."},
-   {title:"Bank IT budget slowdown",cat:"Macro",l:3,i:3,status:"partial",mit:"Payments infrastructure is among the last spend banks cut.",trip:""},
-   {title:"Competition & cloud transition",cat:"Competitive",l:3,i:3,status:"open",mit:"Watch retention and new-logo wins vs. fintech-native rivals.",trip:""},
-   {title:"Valuation after a big run",cat:"Valuation",l:3,i:2,status:"mitigated",mit:"~27x P/E is reasonable for recurring software; trim only if it gets stretched.",trip:""}
-  ]},
- {t:'GPOR',name:'Gulfport Energy',theme:'Energy (Nat Gas)',style:'Value / Cyclical',color:'#fb923c',shares:.138018,cost:159.40,
-  thesis:"Low-multiple (~6x P/E) natural gas producer returning cash via buybacks, levered to rising US gas demand from LNG exports and data-center power generation.",
-  wrong:"Gas prices stay depressed for years and capital is spent on growth instead of returns.",
-  catalysts:["Q3 reported 11/4 (EPS beat: 5.47 vs 5.17 est)","LNG export capacity coming online","Winter weather / storage draws","Buyback pace"],
-  risks:[
-   {title:"Natural gas price",cat:"Commodity",l:4,i:4,status:"partial",mit:"Hedging program smooths near-term cash flow; low cost structure. Mine: this is the portfolio's commodity hedge, keep weight modest.",trip:""},
-   {title:"LNG / demand timing",cat:"Macro",l:3,i:3,status:"open",mit:"Several US LNG projects ramping; watch the start-up schedule.",trip:""},
-   {title:"Reserve & well performance",cat:"Operational",l:2,i:3,status:"mitigated",mit:"Track production guidance vs actuals.",trip:"Production guidance cut twice."},
-   {title:"Mild winters",cat:"Weather",l:3,i:2,status:"partial",mit:"Hedges cushion a warm winter.",trip:""}
-  ]},
- {t:'ATEN',name:'A10 Networks',theme:'Networking & Security',style:'Quality Growth',color:'#818cf8',shares:.878945,cost:25.03,
+ {t:'ATEN',name:'A10 Networks',theme:'Networking & Security',style:'Quality Growth',color:'#818cf8',shares:2.856663,cost:31.0,
   thesis:"Profitable, cash-generative application delivery and DDoS-security vendor with a clean balance sheet, buybacks and a dividend. AI data-center build-outs and service-provider spending are tailwinds. Has beaten EPS estimates every quarter in my data, including Q3 2026.",
   wrong:"Service-provider spending rolls over and larger rivals squeeze pricing.",
   catalysts:["Q3 reported 11/5 (EPS beat: 0.31 vs 0.26 est)","AI data-center / enterprise security wins","Buybacks & dividend"],
@@ -345,7 +314,7 @@ const HOLDINGS = [
    {title:"Valuation (~40x P/E)",cat:"Valuation",l:3,i:3,status:"partial",mit:"Already ~41% off its 52-week high.",trip:""},
    {title:"Post-earnings volatility",cat:"Event",l:2,i:2,status:"mitigated",mit:"Q3 beat (0.31 vs 0.26) and the stock rose ~9%. Long-term holder, so no trading around prints.",trip:""}
   ]},
- {t:'SPXC',name:'SPX Technologies',theme:'Industrials',style:'Quality Compounder',color:'#a8a29e',shares:0.234733,cost:157.63,
+ {t:'SPXC',name:'SPX Technologies',theme:'Industrials',style:'Quality Compounder',color:'#a8a29e',shares:0.643643,cost:148.98,
   thesis:"HVAC (cooling towers, engineered air movement) plus detection & measurement. Replacement demand and data-center cooling drive steady growth, and it has beaten EPS estimates 8 quarters in a row.",
   wrong:"Data-center capex slows sharply and the premium multiple de-rates further.",
   catalysts:["Q3 reported 10/29 (EPS beat: 2.21 vs 2.10 est)","Data-center cooling orders","Bolt-on M&A"],
@@ -356,18 +325,77 @@ const HOLDINGS = [
    {title:"M&A integration",cat:"Execution",l:2,i:3,status:"mitigated",mit:"Disciplined acquirer historically.",trip:""}
   ]},
  // ---------- BOUGHT NOV 9–10, PLUS PLANNED BUYS (shares 0 = not bought yet) ----------
- {t:'TER',name:'Teradyne',theme:'Semis & AI Test',style:'Quality Growth',color:'#fb7185',shares:.09475,cost:232.19,
-  thesis:"The leading maker of the machines that test chips before they ship. AI accelerators and high-bandwidth memory need far more test time per chip, which has driven big earnings growth: Q3 2026 EPS of $2.29 was up about 170% from a year earlier, and it has beaten estimates 7 quarters in a row. Robotics (Universal Robots, MiR) is a smaller second business that turned profitable in Q3. Q3 revenue was $1.31B, up 70% year over year. Down about 55% from its June high, so you're buying a profitable AI supplier after a major reset.",
-  wrong:"AI chip spending pauses and test orders fall for several quarters, or a big customer moves test work elsewhere.",
-  catalysts:["Q4 results (~Feb 1, tentative)","AI accelerator and HBM test orders","Robotics segment turnaround"],
+ {t:'HD',name:'Home Depot',theme:'Retail / Housing',style:'Quality Compounder',color:'#f59e0b',shares:0.27236,cost:352.07,
+  thesis:"Largest US home-improvement retailer, a quality dividend payer tied to the housing cycle and pro contractor spending. Lower mortgage rates and an aging housing stock support demand for repairs and remodels.",
+  wrong:"Housing turnover stays frozen and big-ticket remodeling keeps shrinking, so sales and margins slide.",
+  catalysts:["Ex-dividend Dec 3 · $2.33/sh (pays 12/17)","Q4 results: Feb 23, 2027","Quarterly results and same-store sales","Mortgage-rate moves and existing-home sales","Pro (contractor) business growth"],
   risks:[
-   {title:"Semiconductor and AI capex cycle",cat:"Macro",l:4,i:4,status:"open",mit:"Test demand grows with chip complexity, not just unit volume. Mine: watch quarterly orders and guidance, not the stock price.",trip:"Guidance cut with falling orders two quarters in a row."},
-   {title:"Customer concentration",cat:"Business",l:3,i:4,status:"open",mit:"A few large chipmakers and foundries drive most semi-test revenue. Track how much revenue the top customers make up.",trip:"Loss of a top customer's test business."},
-   {title:"Volatility after a huge run",cat:"Valuation",l:4,i:3,status:"partial",mit:"Already down ~55% from its high, with P/E near 24. Buy in pieces rather than all at once.",trip:""},
-   {title:"Export controls / China",cat:"Regulatory",l:3,i:3,status:"open",mit:"Monitor US chip-equipment export rules.",trip:""},
-   {title:"Robotics segment drag",cat:"Execution",l:2,i:2,status:"mitigated",mit:"Robotics turned profitable in Q3 2026 on $96M of revenue, and it is small next to semiconductor test.",trip:""}
+   {title:"Housing slowdown",cat:"Macro",l:3,i:3,status:"open",mit:"Repair and maintenance spending is steadier than big remodels.",trip:"Same-store sales negative for several quarters."},
+   {title:"Valuation",cat:"Market",l:2,i:2,status:"partial",mit:"Trades at a premium multiple; dividend cushions downside.",trip:""}
   ]},
- {t:'CGNX',name:'Cognex',theme:'Industrial Automation',style:'Quality Growth',color:'#e879f9',shares:0.64082,cost:49.94,
+ {t:'LLY',name:'Eli Lilly',theme:'Pharma / Obesity',style:'Quality Growth',color:'#dc2626',shares:.068389,cost:1402.13,
+  thesis:"Leading maker of GLP-1 diabetes and obesity drugs (Mounjaro, Zepbound) with a deep pipeline. EPS has beaten estimates in each of the last 7 quarters in Robinhood's data (Q3 2026: $7.48 vs $6.36 est). About $1.3T market value at ~46x trailing earnings. Bought 12/1 at $1,402.13.",
+  wrong:"Obesity-drug prices fall faster than volumes grow (government pricing, competition), or a pipeline setback hits the growth story.",
+  catalysts:["Q4 results: ~Feb 3, 2027 (tentative; est. EPS $11.23)","Obesity-drug pricing and coverage decisions","Pipeline readouts"],
+  risks:[
+   {title:"Drug pricing pressure",cat:"Regulatory",l:3,i:4,status:"open",mit:"Volume growth has outrun price cuts so far; watch US pricing policy.",trip:"Guidance cut on pricing."},
+   {title:"Valuation",cat:"Market",l:3,i:3,status:"open",mit:"~46x trailing earnings prices in years of fast growth; any slowdown can hit the stock hard.",trip:""},
+   {title:"Competition in obesity drugs",cat:"Competitive",l:3,i:3,status:"partial",mit:"Novo Nordisk and new entrants; Lilly leads on supply and pipeline.",trip:""}
+  ]},
+ {t:'CBRS',name:'Cerebras Systems',theme:'AI Compute',style:'Speculative',color:'#c084fc',shares:0.532656,cost:116.59,
+  thesis:"Wafer-scale AI processors built for very fast inference: a genuinely different architecture from GPU clusters. Upside if inference demand keeps compounding and Cerebras widens its customer base and cloud inference service.",
+  wrong:"Revenue stays concentrated in a handful of buyers, or GPU / custom-silicon roadmaps erase the speed advantage.",
+  catalysts:["Q3 results (Thu 11/12, after close)","New cloud / enterprise inference customers","Post-IPO lock-up expiries","Next-gen Wafer Scale Engine launch"],
+  risks:[
+   {title:"Customer concentration",cat:"Business",l:4,i:5,status:"open",mit:"Historically concentrated in a single Middle East customer (G42). Track revenue mix every quarter. Mine: cap weight at ~10%.",trip:"Top customer >50% of revenue for another year with no diversification."},
+   {title:"Competition from NVIDIA & custom silicon",cat:"Competitive",l:4,i:4,status:"partial",mit:"Differentiated on inference latency and throughput; watch win rates, pricing and benchmark leadership.",trip:"Loses benchmark lead and major deals in the same year."},
+   {title:"Post-IPO volatility & lock-ups",cat:"Market",l:4,i:3,status:"partial",mit:"Already ~79% off its high. Avoid adding right before lock-up expiry windows.",trip:""},
+   {title:"Export controls / geopolitics",cat:"Regulatory",l:3,i:4,status:"open",mit:"Monitor US export policy toward key international customers.",trip:"Restrictions that block a major customer."}
+  ]},
+ {t:'RKLB',name:'Rocket Lab',theme:'Space & Defense',style:'Speculative Growth',color:'#38bdf8',shares:0.868149,cost:55.29,
+  thesis:"The most credible end-to-end space company after SpaceX: Electron launch cadence plus a fast-growing Space Systems business (satellites, components). Neutron medium-lift is the big unlock for constellation and national-security launches.",
+  wrong:"Neutron is delayed for years or fails early flights, and Space Systems growth stalls.",
+  catalysts:["Q3 results (Mon 11/9, after close)","Neutron first launch","Defense / SDA contract awards","Electron launch cadence"],
+  risks:[
+   {title:"Neutron delay or failure",cat:"Execution",l:4,i:4,status:"open",mit:"Electron and Space Systems keep revenue flowing while Neutron develops. Mine: don't add on hype before a successful flight.",trip:"Neutron first flight slips again past next year."},
+   {title:"Valuation — unprofitable at ~9x book",cat:"Valuation",l:4,i:4,status:"partial",mit:"Already ~70% off its 52-week high; small position. Add only on execution, not price alone.",trip:""},
+   {title:"Cash burn & dilution",cat:"Financial",l:3,i:3,status:"partial",mit:"Has raised capital ahead of need; watch burn vs. backlog conversion.",trip:"Large equity raise at depressed prices."},
+   {title:"Launch failure",cat:"Operational",l:2,i:3,status:"mitigated",mit:"Electron has a long flight record; one failure is a setback, not fatal.",trip:""}
+  ]},
+ {t:'APMD',name:'Apnimed',theme:'Biotech',style:'Biotech',color:'#a78bfa',shares:1.620913,cost:15.42,
+  play:{kind:'fda',d:'2027-02-28',what:'FDA decision on AD109'},
+  thesis:"Clinical-stage company whose lead drug AD109 (aroxybutynin plus atomoxetine) would be the first daily pill for obstructive sleep apnea, a huge market mostly treated with CPAP machines today. The FDA accepted the application, with a decision due February 28, 2027. IPO'd at $16 in July 2026. Q3 (11/16): cash $351.8M, enough to fund the launch and operations into Q2 2028.",
+  wrong:"The FDA rejects AD109, or doctors and insurers stick with CPAP and GLP-1 drugs.",
+  catalysts:["FDA decision (PDUFA) on AD109: Feb 28, 2027 · Sam's decision: hold through it","Q3 reported 11/16: cash $351.8M, net loss $29.5M, PDUFA on track","IPO lock-up expiry (~late Jan 2027, estimated)"],
+  risks:[
+   {title:"FDA rejection",cat:"Regulatory",l:3,i:5,status:"open",mit:"The application was accepted for review. Mine: small binary position sized to be able to go to near zero.",trip:"Complete Response Letter on 2/28."},
+   {title:"Competition from CPAP and GLP-1 drugs",cat:"Competitive",l:3,i:4,status:"open",mit:"Zepbound is already approved for sleep apnea in people with obesity; AD109 targets a pill for a broader group. Watch how payers respond.",trip:""},
+   {title:"Post-IPO volatility",cat:"Market",l:4,i:3,status:"partial",mit:"Already down ~53% from its August high ($35.29) and hit a low of $13.88 on 11/5, so a lot of hype is gone.",trip:""},
+   {title:"Lock-up expiry",cat:"Market",l:3,i:2,status:"open",mit:"Early investors can usually sell ~180 days after the IPO, around late January 2027; that can pressure the price right before the FDA decision.",trip:""}
+  ]},
+ {t:'AQST',name:'Aquestive Therapeutics',theme:'Biotech',style:'Biotech',color:'#f472b6',shares:7.173601,cost:3.49,
+  play:{kind:'fda',d:'2027-03-16',what:'FDA decision on Anaphylm'},
+  thesis:"A binary bet on FDA approval of Anaphylm, an epinephrine film that dissolves under the tongue for severe allergic reactions: a needle-free alternative to auto-injectors. The FDA rejected the first application in January 2026; the resubmission was accepted as a Class 2 response with a decision due March 16, 2027. Also has existing film products and manufacturing revenue.",
+  wrong:"The FDA rejects Anaphylm a second time, or approval comes but sales disappoint against established auto-injectors and nasal sprays.",
+  catalysts:["FDA decision (PDUFA) on Anaphylm: Mar 16, 2027 · Sam's decision: hold through it","Health Canada submission (Q4 2026) and EU filing (Q1 2027)","Q4 results (~Mar 3, tentative)"],
+  risks:[
+   {title:"Second FDA rejection",cat:"Regulatory",l:3,i:5,status:"open",mit:"The resubmission added new human-factors and pharmacokinetic data aimed at the January rejection letter. Mine: sized as a small binary bet; never average down before the decision.",trip:"Second Complete Response Letter on 3/16."},
+   {title:"Cash burn and dilution",cat:"Financial",l:4,i:4,status:"open",mit:"Liabilities exceed assets (negative book value) and it loses money every quarter. Expect a share sale around or after approval.",trip:"Large share sale below $3."},
+   {title:"Commercial competition",cat:"Competitive",l:3,i:3,status:"open",mit:"Must win against EpiPen-style auto-injectors and an approved nasal spray. Being needle-free and pocket-sized is the pitch.",trip:""},
+   {title:"Sell-off into the decision",cat:"Market",l:4,i:2,status:"partial",mit:"Binary stocks often swing hard before the date. Decide ahead of time whether to hold through 3/16.",trip:""}
+  ]},
+// ---------- PROSPECTS (not held, no weight) ----------
+ {t:'ACIW',name:'ACI Worldwide',theme:'Fintech / Payments',style:'Quality',color:'#2dd4bf',shares:0,cost:0,
+  thesis:"Mission-critical real-time payments software for banks, merchants and billers: sticky, recurring revenue that benefits from the shift to real-time and account-to-account payments. Near its 52-week high after a strong year.",
+  wrong:"Banks delay modernisation and the move to SaaS stalls, leaving lumpy license revenue as the main driver.",
+  catalysts:["Q3 reported 11/5 (EPS 0.54 vs 0.58 est)","Real-time payments adoption","SaaS / cloud migration of customers"],
+  risks:[
+   {title:"Lumpy license revenue / misses",cat:"Business",l:3,i:3,status:"partial",mit:"Multi-year contracts give visibility; judge on full-year, not quarters. Q3 was a small miss.",trip:"Full-year guide cut."},
+   {title:"Bank IT budget slowdown",cat:"Macro",l:3,i:3,status:"partial",mit:"Payments infrastructure is among the last spend banks cut.",trip:""},
+   {title:"Competition & cloud transition",cat:"Competitive",l:3,i:3,status:"open",mit:"Watch retention and new-logo wins vs. fintech-native rivals.",trip:""},
+   {title:"Valuation after a big run",cat:"Valuation",l:3,i:2,status:"mitigated",mit:"~27x P/E is reasonable for recurring software; trim only if it gets stretched.",trip:""}
+  ]},
+ {t:'CGNX',name:'Cognex',theme:'Industrial Automation',style:'Quality Growth',color:'#e879f9',shares:0,cost:0,
   thesis:"Machine-vision leader: cameras, sensors and AI software that inspect products and read barcodes on factory lines and in warehouses. Profitable, no debt worries, a small dividend, and it has beaten EPS estimates 8 quarters running (Q3 2026 EPS $0.53, up about 60% year over year). The stock fell about 18% around its Nov 4 report and is ~35% below its high.",
   wrong:"Factory and logistics spending stays weak and low-cost competitors take share.",
   catalysts:["Ex-dividend 11/19 ($0.09): bought 11/9, so you qualify","Q4 results (~Feb 10, tentative)","Logistics and EV/electronics automation orders"],
@@ -376,17 +404,6 @@ const HOLDINGS = [
    {title:"Post-earnings drop / soft outlook",cat:"Event",l:3,i:3,status:"open",mit:"Fell ~18% around the Q3 report even after a beat, which usually signals a cautious outlook. Find out what guidance said before sizing.",trip:""},
    {title:"Competition (Keyence, low-cost rivals)",cat:"Competitive",l:3,i:3,status:"partial",mit:"Strong brand and software; watch gross margin.",trip:"Gross margin drops several points."},
    {title:"Lumpy large customers",cat:"Business",l:3,i:3,status:"partial",mit:"Big consumer-electronics and e-commerce customers order in waves.",trip:""}
-  ]},
- {t:'SYM',name:'Symbotic',theme:'Industrial Automation',style:'Speculative Growth',color:'#fcd34d',shares:0,cost:0,planned:true,
-  thesis:"AI-driven robotic warehouse systems for big retailers and grocers. Revenue grew 26% to $2.25B last fiscal year with a large multi-year backlog. The stock is ~58% below its high and sits near a 52-week low, so expectations are reset.",
-  wrong:"Walmart slows rollouts, margins don't improve, or more accounting problems appear.",
-  catalysts:["Q4 FY26 results (Mon 11/23, after close): wait for it before buying","New customer wins beyond Walmart","Margin improvement as systems scale"],
-  risks:[
-   {title:"Walmart concentration",cat:"Business",l:4,i:5,status:"open",mit:"Walmart is by far the largest customer. Track how much of revenue it is each year.",trip:"Walmart delays or cuts deployments."},
-   {title:"Consistent earnings misses",cat:"Execution",l:4,i:4,status:"open",mit:"Missed EPS estimates in each of the last 6 quarters in my data. Mine: start small; add only after a clean beat.",trip:"Another miss with a lower outlook on 11/23."},
-   {title:"Accounting and controls history",cat:"Governance",l:3,i:4,status:"open",mit:"The company restated results in late 2024 over revenue-recognition issues. Check that controls are reported fixed.",trip:"New restatement or delayed filing."},
-   {title:"Rich valuation",cat:"Valuation",l:4,i:3,status:"partial",mit:"P/E is in the hundreds because profits are near zero; this is a revenue-growth bet. Analysts still lean Buy (12/5/3) with an average target near $62.",trip:""},
-   {title:"Share sales",cat:"Financial",l:3,i:3,status:"open",mit:"Sold $425M of new stock in Dec 2025, plus a large secondary sale by existing holders. Watch for more.",trip:"Another offering below $40."}
   ]},
  {t:'FLNC',name:'Fluence Energy',theme:'Energy Storage',style:'Speculative',color:'#4ade80',shares:0,cost:0,planned:true,
   thesis:"Large grid-scale battery storage company, created by Siemens and AES. Storage demand from grids and data centers is growing fast. The stock has collapsed about 84% from its January high and trades near its 52-week low, so this is a turnaround bet on margins and execution. Analysts are cautious (4 Buy, 15 Hold, 5 Sell) with an average target near $8.",
@@ -410,101 +427,44 @@ const HOLDINGS = [
    {title:"Lumpy project revenue",cat:"Business",l:4,i:3,status:"partial",mit:"A few big projects swing each quarter; judge on the full year.",trip:""},
    {title:"Very small company",cat:"Operational",l:3,i:3,status:"partial",mit:"About 140 employees, so execution depends on a small team.",trip:""}
   ]},
- {t:'GLPI',name:'Gaming and Leisure Properties',theme:'REIT / Income',style:'Income',color:'#fca5a5',shares:1.154734,cost:38.97,
-  thesis:"Casino-property landlord (a REIT) with long triple-net leases. It pays about $3.28 a year in dividends, roughly an 8.4% yield at $38.89, and cash earnings grew ~7% over the past year with 6 beats in the last 7 quarters. Q3 2026 was a record quarter, and it raised full-year guidance. Adds income and real estate, which the portfolio has almost none of.",
-  wrong:"A big tenant runs into trouble and cuts rent, or the dividend gets cut.",
-  catalysts:["Q4 results (~Feb 18, tentative)","Quarterly dividend ($0.82)","New casino property deals"],
+ {t:'COST',name:'Costco',theme:'Retail / Staples',style:'Quality Compounder',color:'#e11d48',shares:0,cost:0,
+  thesis:"Prospect (not held). Membership warehouse retailer with steady same-store growth and fee income. Trades at ~52x earnings.",
+  wrong:"Premium valuation leaves little room for a slowdown.",
+  catalysts:["Monthly sales reports","Membership fee income"],
   risks:[
-   {title:"Tenant concentration",cat:"Business",l:3,i:4,status:"open",mit:"A handful of operators (PENN, Bally's, Boyd, Caesars) pay most of the rent; long master leases protect it. Watch tenant health each quarter.",trip:"A major tenant misses rent or restructures."},
-   {title:"Interest-rate sensitivity",cat:"Macro",l:4,i:3,status:"partial",mit:"Already down ~22% from its high; the 8% yield cushions further drops.",trip:""},
-   {title:"Dividend coverage",cat:"Financial",l:2,i:4,status:"mitigated",mit:"Raised 2026 AFFO guidance to $4.11–4.12 a share against a $3.28 dividend, so it pays out about 80% of cash earnings. The dividend rose from $0.78 to $0.82 this year.",trip:"Dividend cut."},
-   {title:"Taxes on REIT dividends",cat:"Tax",l:5,i:1,status:"partial",mit:"Taxed as ordinary income in a taxable account; better held in an IRA if you can.",trip:""}
+   {title:"Valuation",cat:"Market",l:3,i:3,status:"open",mit:"Quality is priced in at ~52x earnings.",trip:""}
   ]},
- {t:'FCX',name:'Freeport-McMoRan',theme:'Copper / Mining',style:'Value / Cyclical',color:'#d97706',shares:.867378,cost:60.85,
-  thesis:"US-based (Phoenix) copper and gold miner that replaced RIO on 11/12, in line with Sam's rule of no long-term holds in non-American companies. Copper demand is driven by AI data centers, the power grid and EVs, which ties it to the portfolio's AI-power theme. EPS rose from $0.24 to $0.88 over the last 7 quarters and beat estimates in 6 of them. Analysts are 18 Buy / 5 Hold / 1 Sell with an average target of about $80 (+32%), and it was bought about 24% below its August high of $80.24.",
-  wrong:"Copper prices fall for a long stretch (for example, a China slowdown), or problems at its big Grasberg mine in Indonesia cut output.",
-  catalysts:["Q4 results (~Jan 21, tentative; est. EPS $0.99)","Copper prices and AI / grid demand","Grasberg output recovery","Quarterly dividend ($0.15)"],
+ {t:'OKLO',name:'Oklo Inc.',theme:'Nuclear / AI Power',style:'Speculative',color:'#a3e635',shares:0,cost:0,
+  thesis:"A call option on small fast-fission powerhouses (Aurora) sold as power-as-a-service to data centers, industry and defense. If Oklo converts licensing into a first operating plant, its long pipeline of AI/data-center power demand could re-rate the business. Sized as a high-risk, high-optionality bet.",
+  wrong:"Licensing slips by years, fuel can't be secured, or cash runs low enough to force heavy dilution at depressed prices.",
+  catalysts:["Q3 reported 11/6 (EPS beat: −0.22 vs −0.26 est; stock +23%)","NRC licensing milestones for the first Aurora powerhouse","Customer offtake / data-center power agreements","Fuel (HALEU) supply and recycling progress"],
   risks:[
-   {title:"Copper price swings",cat:"Commodity",l:4,i:4,status:"open",mit:"Profits move sharply with copper prices; the stock fell from $80 to $61 in under 3 months. Mine: size it as a cyclical, not a steady compounder.",trip:"Copper falls sharply on a China slowdown."},
-   {title:"Foreign mine exposure",cat:"Execution",l:3,i:4,status:"open",mit:"The company is American, but its biggest mine, Grasberg, is in Indonesia, and it also runs mines in Peru and Chile. Accidents, export rules or tax changes there hit earnings.",trip:"Grasberg output guidance cut again."},
-   {title:"Valuation vs other miners",cat:"Valuation",l:3,i:2,status:"partial",mit:"About 26x trailing earnings vs ~11x for RIO, because investors expect copper growth. Fast earnings growth (EPS est. $0.99 next quarter) is the justification.",trip:"Earnings stop growing."},
-   {title:"Overlap with the AI trade",cat:"Portfolio",l:3,i:2,status:"open",mit:"Copper demand from data centers links FCX to NVDA, CBRS, OKLO and TER, so an AI sell-off can hit it too.",trip:""}
+   {title:"Regulatory / licensing delay",cat:"Regulatory",l:4,i:5,status:"open",mit:"Track NRC application milestones each quarter; DOE programs can offer parallel paths. Mine: small position, no adds until a concrete licensing milestone lands.",trip:"Material licensing setback or a multi-year slip in the first plant."},
+   {title:"Pre-revenue cash burn & dilution",cat:"Financial",l:4,i:4,status:"partial",mit:"Cash cushion from prior equity raises; watch quarterly burn vs cash. Expect dilution and size for it.",trip:"Runway under ~2 years without a funded plan."},
+   {title:"HALEU fuel supply",cat:"Operational",l:3,i:4,status:"open",mit:"Multiple sourcing paths (DOE material, recycling partnerships). Follow fuel agreements closely.",trip:"No secured fuel path for the first units."},
+   {title:"Sentiment & valuation swings",cat:"Market",l:5,i:3,status:"partial",mit:"Trades ~85% below its 52-week high, so much of the froth is gone. DCA only while the thesis is intact; never average down into a broken thesis.",trip:""}
   ]},
- {t:'PFE',name:'Pfizer',theme:'Pharma',style:'Income',color:'#2563eb',shares:1.205026,cost:29.05,
-  thesis:"Big pharma with a ~5.9% dividend at roughly 10x its 2026 adjusted earnings. The COVID revenue drop is largely behind it: excluding Comirnaty and Paxlovid, Q3 revenue grew 7%, recently launched and acquired drugs grew 32%, and it raised 2026 guidance again.",
-  wrong:"Patent expirations on big drugs later this decade outpace new launches, and the dividend has to be cut.",
-  catalysts:["Dividend $0.43 paid 12/7 (you bought after the 11/6 ex-date, so the next one is yours)","Q4 results (~Feb 2, tentative)","New launches and pipeline readouts"],
+ {t:'SYM',name:'Symbotic',theme:'Industrial Automation',style:'Speculative Growth',color:'#fcd34d',shares:0,cost:0,planned:true,
+  thesis:"AI-driven robotic warehouse systems for big retailers and grocers. Revenue grew 26% to $2.25B last fiscal year with a large multi-year backlog. The stock is ~58% below its high and sits near a 52-week low, so expectations are reset.",
+  wrong:"Walmart slows rollouts, margins don't improve, or more accounting problems appear.",
+  catalysts:["Q4 FY26 results (Mon 11/23, after close): wait for it before buying","New customer wins beyond Walmart","Margin improvement as systems scale"],
   risks:[
-   {title:"Patent cliff later this decade",cat:"Business",l:4,i:4,status:"open",mit:"Several big drugs lose patent protection over the next few years. Pfizer is buying and launching new products to replace them; watch that launch revenue keeps growing.",trip:"Guidance cut as older drugs fade faster than launches grow."},
-   {title:"Dividend coverage and debt",cat:"Financial",l:3,i:3,status:"partial",mit:"Adjusted EPS guidance (~$3.00) covers the $1.72 dividend; leverage is 2.6x, slightly below its own target.",trip:"Dividend cut or leverage rising well above target."},
-   {title:"Drug-pricing policy",cat:"Regulatory",l:3,i:3,status:"open",mit:"US price negotiation and policy changes can squeeze revenue; diversified portfolio limits single-drug exposure.",trip:""},
-   {title:"GAAP vs adjusted earnings gap",cat:"Accounting",l:3,i:2,status:"partial",mit:"GAAP P/E looks high (~42) because of one-time charges, such as a $650M R&D charge; adjusted EPS is the better guide but watch the gap.",trip:""}
+   {title:"Walmart concentration",cat:"Business",l:4,i:5,status:"open",mit:"Walmart is by far the largest customer. Track how much of revenue it is each year.",trip:"Walmart delays or cuts deployments."},
+   {title:"Consistent earnings misses",cat:"Execution",l:4,i:4,status:"open",mit:"Missed EPS estimates in each of the last 6 quarters in my data. Mine: start small; add only after a clean beat.",trip:"Another miss with a lower outlook on 11/23."},
+   {title:"Accounting and controls history",cat:"Governance",l:3,i:4,status:"open",mit:"The company restated results in late 2024 over revenue-recognition issues. Check that controls are reported fixed.",trip:"New restatement or delayed filing."},
+   {title:"Rich valuation",cat:"Valuation",l:4,i:3,status:"partial",mit:"P/E is in the hundreds because profits are near zero; this is a revenue-growth bet. Analysts still lean Buy (12/5/3) with an average target near $62.",trip:""},
+   {title:"Share sales",cat:"Financial",l:3,i:3,status:"open",mit:"Sold $425M of new stock in Dec 2025, plus a large secondary sale by existing holders. Watch for more.",trip:"Another offering below $40."}
   ]},
- {t:'AQST',name:'Aquestive Therapeutics',theme:'Biotech',style:'Biotech',color:'#f472b6',shares:7.173601,cost:3.49,
-  play:{kind:'fda',d:'2027-03-16',what:'FDA decision on Anaphylm'},
-  thesis:"A binary bet on FDA approval of Anaphylm, an epinephrine film that dissolves under the tongue for severe allergic reactions: a needle-free alternative to auto-injectors. The FDA rejected the first application in January 2026; the resubmission was accepted as a Class 2 response with a decision due March 16, 2027. Also has existing film products and manufacturing revenue.",
-  wrong:"The FDA rejects Anaphylm a second time, or approval comes but sales disappoint against established auto-injectors and nasal sprays.",
-  catalysts:["FDA decision (PDUFA) on Anaphylm: Mar 16, 2027","Health Canada submission (Q4 2026) and EU filing (Q1 2027)","Q4 results (~Mar 3, tentative)"],
+ {t:'TER',name:'Teradyne',theme:'Semis & AI Test',style:'Quality Growth',color:'#fb7185',shares:0,cost:0,
+  thesis:"The leading maker of the machines that test chips before they ship. AI accelerators and high-bandwidth memory need far more test time per chip, which has driven big earnings growth: Q3 2026 EPS of $2.29 was up about 170% from a year earlier, and it has beaten estimates 7 quarters in a row. Robotics (Universal Robots, MiR) is a smaller second business that turned profitable in Q3. Q3 revenue was $1.31B, up 70% year over year. Down about 55% from its June high, so you're buying a profitable AI supplier after a major reset.",
+  wrong:"AI chip spending pauses and test orders fall for several quarters, or a big customer moves test work elsewhere.",
+  catalysts:["Q4 results (~Feb 1, tentative)","AI accelerator and HBM test orders","Robotics segment turnaround"],
   risks:[
-   {title:"Second FDA rejection",cat:"Regulatory",l:3,i:5,status:"open",mit:"The resubmission added new human-factors and pharmacokinetic data aimed at the January rejection letter. Mine: sized as a small binary bet; never average down before the decision.",trip:"Second Complete Response Letter on 3/16."},
-   {title:"Cash burn and dilution",cat:"Financial",l:4,i:4,status:"open",mit:"Liabilities exceed assets (negative book value) and it loses money every quarter. Expect a share sale around or after approval.",trip:"Large share sale below $3."},
-   {title:"Commercial competition",cat:"Competitive",l:3,i:3,status:"open",mit:"Must win against EpiPen-style auto-injectors and an approved nasal spray. Being needle-free and pocket-sized is the pitch.",trip:""},
-   {title:"Sell-off into the decision",cat:"Market",l:4,i:2,status:"partial",mit:"Binary stocks often swing hard before the date. Decide ahead of time whether to hold through 3/16.",trip:""}
-  ]},
- {t:'APMD',name:'Apnimed',theme:'Biotech',style:'Biotech',color:'#a78bfa',shares:1.620913,cost:15.42,
-  play:{kind:'fda',d:'2027-02-28',what:'FDA decision on AD109'},
-  thesis:"Clinical-stage company whose lead drug AD109 (aroxybutynin plus atomoxetine) would be the first daily pill for obstructive sleep apnea, a huge market mostly treated with CPAP machines today. The FDA accepted the application, with a decision due February 28, 2027. IPO'd at $16 in July 2026. Q3 (11/16): cash $351.8M, enough to fund the launch and operations into Q2 2028.",
-  wrong:"The FDA rejects AD109, or doctors and insurers stick with CPAP and GLP-1 drugs.",
-  catalysts:["FDA decision (PDUFA) on AD109: Feb 28, 2027","Q3 reported 11/16: cash $351.8M, net loss $29.5M, PDUFA on track","IPO lock-up expiry (~late Jan 2027, estimated)"],
-  risks:[
-   {title:"FDA rejection",cat:"Regulatory",l:3,i:5,status:"open",mit:"The application was accepted for review. Mine: small binary position sized to be able to go to near zero.",trip:"Complete Response Letter on 2/28."},
-   {title:"Competition from CPAP and GLP-1 drugs",cat:"Competitive",l:3,i:4,status:"open",mit:"Zepbound is already approved for sleep apnea in people with obesity; AD109 targets a pill for a broader group. Watch how payers respond.",trip:""},
-   {title:"Post-IPO volatility",cat:"Market",l:4,i:3,status:"partial",mit:"Already down ~53% from its August high ($35.29) and hit a low of $13.88 on 11/5, so a lot of hype is gone.",trip:""},
-   {title:"Lock-up expiry",cat:"Market",l:3,i:2,status:"open",mit:"Early investors can usually sell ~180 days after the IPO, around late January 2027; that can pressure the price right before the FDA decision.",trip:""}
-  ]},
-// ---------- EARNINGS PLAYS (bought Nov 12 ahead of the report) ----------
- {t:'NVDA',name:'NVIDIA',theme:'AI Chips',style:'Quality Growth',color:'#76b900',shares:1.49709,cost:159.56,
-  play:{kind:'earn',d:'2026-11-17',what:'Q3 FY27 earnings, after the close'},
-  thesis:"Earnings play. Bought on the 11/12 dip (two buys: $156.63 and $163.75, average $160), then added more before the report (latest: 0.1095 sh at ~$153.50 on 11/17); now 1.497 shares at a $159.56 average after the stock fell about 39% from its $243 October high to a new 52-week low of $148.80 that morning. NVIDIA sells most of the chips that AI data centers run on, trades at about 22x trailing earnings, and has beaten EPS estimates 6 quarters in a row. Q3 is due Tue 11/17 after the close, with an EPS estimate of $2.48. Proceeds came from selling BRK.B the same morning.",
-  wrong:"It beats but guides below what investors hope for, or AI spending shows signs of slowing, and the stock keeps sliding after the report.",
-  catalysts:["Q3 FY27 results: Tue 11/17, after the close (est. EPS $2.48)","Next-quarter revenue guidance and data-center demand comments","Export rules for chip sales to China"],
-  risks:[
-   {title:"Sell-the-news after earnings",cat:"Event",l:3,i:3,status:"open",mit:"NVDA has fallen after several past beats because guidance didn't top the highest hopes. A ±8–10% move after the report is normal. Decide before 11/17 whether this is a hold or a sell after the report, and don't panic-sell the next morning.",trip:"Down more than 10% from $160 after the report."},
-   {title:"AI spending slowdown",cat:"Industry",l:2,i:4,status:"partial",mit:"Big cloud companies are still raising AI budgets, but the 32–39% drop from the October high shows the market is worried about it.",trip:"Large customers cut data-center spending plans."},
-   {title:"Overlap with other AI holdings",cat:"Portfolio",l:3,i:2,status:"open",mit:"CBRS, TER, SPXC, ATEN and OKLO also depend on AI data-center spending, so a bad NVDA report can pull them down too.",trip:""}
-  ]},
- {t:'PONY',name:'Pony AI',theme:'Robotaxis / Autonomy',style:'Speculative Growth',color:'#f97316',shares:11.163206,cost:4.48,
-  play:{kind:'earn',d:'2026-11-18',what:'Q3 earnings, before the open · quick trade, exit by ~11/25',exitBy:'2026-11-25'},
-  thesis:"Quick trade, not a long-term hold (Sam doesn't hold non-American companies long-term). Plan: exit within about a week of the 11/18 report; don't chase a big opening pop, which has faded by the close before. Chinese robotaxi company that runs paid, fully driverless rides in Beijing, Shanghai, Guangzhou and Shenzhen, with Toyota and Uber as partners. Bought 11/12 at $4.48, down about 75% from its $17.67 January high and near its 52-week low. Analysts are 20 Buy / 1 Hold with an average target of about $18. Its losses came in smaller than expected in each of the last two quarters. Q3 is due Wed 11/18 before the open, with an EPS estimate of −$0.18.",
-  wrong:"Losses widen, it raises money by selling shares at low prices, or US–China tension hits Chinese stocks.",
-  catalysts:["Q3 results: Wed 11/18, before the open (est. EPS −$0.18)","Fleet size and cost per car","New cities and partnerships (Toyota, Uber)"],
-  risks:[
-   {title:"US–China and delisting risk",cat:"Regulatory",l:3,i:4,status:"open",mit:"It's a Chinese company listed in the US, so it's exposed to US delisting rules and trade tension. It also lists in Hong Kong. Mine: keep the position small.",trip:"New US restrictions on Chinese self-driving or auto-tech companies."},
-   {title:"Cash burn and dilution",cat:"Financial",l:4,i:3,status:"open",mit:"It loses money every quarter and is years from a profit, so expect it to sell more shares.",trip:"Share sale at a low price."},
-   {title:"Earnings-day move",cat:"Event",l:3,i:3,status:"open",mit:"Small, volatile stock near its lows, so a ±15% move after the report is possible. Decide ahead of time whether to hold or sell after the report.",trip:""}
-  ]},
- {t:'HD',name:'Home Depot',theme:'Retail / Housing',style:'Quality Compounder',color:'#f59e0b',shares:.2153,cost:348.35,
-  thesis:"Largest US home-improvement retailer, a quality dividend payer tied to the housing cycle and pro contractor spending. Lower mortgage rates and an aging housing stock support demand for repairs and remodels.",
-  wrong:"Housing turnover stays frozen and big-ticket remodeling keeps shrinking, so sales and margins slide.",
-  catalysts:["Quarterly results and same-store sales","Mortgage-rate moves and existing-home sales","Pro (contractor) business growth"],
-  risks:[
-   {title:"Housing slowdown",cat:"Macro",l:3,i:3,status:"open",mit:"Repair and maintenance spending is steadier than big remodels.",trip:"Same-store sales negative for several quarters."},
-   {title:"Valuation",cat:"Market",l:2,i:2,status:"partial",mit:"Trades at a premium multiple; dividend cushions downside.",trip:""}
-  ]},
- {t:'TTWO',name:'Take-Two Interactive',theme:'Video Games',style:'Quality Growth',color:'#ef4444',shares:.245236,cost:203.89,
-  thesis:"Video game publisher (Rockstar, 2K, Zynga). Grand Theft Auto VI is the biggest expected launch in gaming and should drive a step-change in revenue and cash flow.",
-  wrong:"GTA VI slips again or sells below expectations, and mobile (Zynga) keeps weakening.",
-  catalysts:["GTA VI launch timing and pre-orders","Quarterly bookings guidance"],
-  risks:[
-   {title:"Release delay",cat:"Event",l:3,i:4,status:"open",mit:"Delays have happened before; the stock usually drops 7–10% on each.",trip:"Another GTA VI delay."},
-   {title:"Mobile weakness",cat:"Competitive",l:3,i:2,status:"open",mit:"Zynga is a large but slower part of revenue.",trip:""}
-  ]},
- {t:'UPRO',name:'ProShares UltraPro S&P 500 (3x)',theme:'Leveraged Index',style:'Trading',color:'#94a3b8',shares:.774542,cost:129.47,
-  thesis:"Held in the MCP account. A 3x daily-leveraged S&P 500 fund: a short-term trading vehicle, not a long-term hold.",
-  wrong:"The market chops sideways or falls; daily resets erode value even when the index ends flat.",
-  catalysts:["S&P 500 direction","Fed / macro data"],
-  risks:[
-   {title:"Leverage decay",cat:"Structural",l:4,i:4,status:"open",mit:"Hold for days to weeks, not months. Set an exit plan.",trip:"Down more than 15% from cost."}
+   {title:"Semiconductor and AI capex cycle",cat:"Macro",l:4,i:4,status:"open",mit:"Test demand grows with chip complexity, not just unit volume. Mine: watch quarterly orders and guidance, not the stock price.",trip:"Guidance cut with falling orders two quarters in a row."},
+   {title:"Customer concentration",cat:"Business",l:3,i:4,status:"open",mit:"A few large chipmakers and foundries drive most semi-test revenue. Track how much revenue the top customers make up.",trip:"Loss of a top customer's test business."},
+   {title:"Volatility after a huge run",cat:"Valuation",l:4,i:3,status:"partial",mit:"Already down ~55% from its high, with P/E near 24. Buy in pieces rather than all at once.",trip:""},
+   {title:"Export controls / China",cat:"Regulatory",l:3,i:3,status:"open",mit:"Monitor US chip-equipment export rules.",trip:""},
+   {title:"Robotics segment drag",cat:"Execution",l:2,i:2,status:"mitigated",mit:"Robotics turned profitable in Q3 2026 on $96M of revenue, and it is small next to semiconductor test.",trip:""}
   ]},
 ];
 
@@ -516,9 +476,29 @@ const CLOSED = [
  {t:'NVDA',name:'NVIDIA (day trade)',color:'#76b900',shares:.239205,cost:167.22,sold:'2026-11-10',px:168.52,note:'Bought and sold 11/10'},
  {t:'BRK.B',name:'Berkshire Hathaway',color:'#facc15',shares:.179859,cost:555.99,sold:'2026-11-12',px:593.58,note:'Sold at the 11/12 open to fund the NVDA earnings play'},
  {t:'RIO',name:'Rio Tinto',color:'#b45309',shares:.63297,cost:85.58,sold:'2026-11-12',px:83.38,note:'Sold 11/12 to swap into FCX (no long-term foreign holds)'},
+ {t:'NVDA',name:'NVIDIA',color:'#76b900',shares:1.626836,cost:152.55,sold:'2026-11-23',px:168.425,note:'Sold 11/23 (avg cost incl. 11/20 add)'},
+ {t:'FCX',name:'Freeport-McMoRan',color:'#d97706',shares:0.867378,cost:60.85,sold:'2026-11-24',px:47.08,note:'Sold 11/24'},
+ {t:'PONY',name:'Pony AI',color:'#f97316',shares:11.163206,cost:4.48,sold:'2026-11-25',px:3.17,note:'Sold 11/25 (earnings trade exit)'},
+ {t:'RDW',name:'Redwire',color:'#60a5fa',shares:4.482005,cost:8.29,sold:'2026-11-25',px:5.4821,note:'Sold 11/25'},
+ {t:'RKLB',name:'Rocket Lab',color:'#38bdf8',shares:0.62865,cost:59.09,sold:'2026-11-25',px:42.925,note:'Sold 11/25; bought back 12/1'},
+ {t:'SPXC',name:'SPX Technologies',color:'#a8a29e',shares:0.234733,cost:157.63,sold:'2026-11-25',px:136.95,note:'Sold 11/25; bought back 12/1'},
+ {t:'TER',name:'Teradyne',color:'#fb7185',shares:0.09475,cost:232.19,sold:'2026-11-25',px:195.6811,note:'Sold 11/25'},
+ {t:'CGNX',name:'Cognex',color:'#e879f9',shares:0.64082,cost:49.94,sold:'2026-11-25',px:45.2405,note:'Sold 11/25'},
+ {t:'OKLO',name:'Oklo Inc.',color:'#a3e635',shares:0.96588,cost:19.93,sold:'2026-11-25',px:17.55,note:'Sold 11/25'},
+ {t:'CBRS',name:'Cerebras Systems',color:'#c084fc',shares:0.41595,cost:88.4,sold:'2026-11-25',px:83.71,note:'Sold 11/25; bought back 12/1'},
+ {t:'ACIW',name:'ACI Worldwide',color:'#2dd4bf',shares:0.40124,cost:54.83,sold:'2026-11-25',px:51.015,note:'Sold 11/25'},
+ {t:'GPOR',name:'Gulfport Energy',color:'#fb923c',shares:0.138018,cost:159.4,sold:'2026-11-25',px:155.7,note:'Sold 11/25'},
+ {t:'GLPI',name:'Gaming and Leisure Properties',color:'#fca5a5',shares:1.154734,cost:38.97,sold:'2026-11-25',px:39.0501,note:'Sold 11/25'},
+ {t:'HD',name:'Home Depot',color:'#f59e0b',shares:0.2153,cost:348.35,sold:'2026-11-25',px:353.9425,note:'Sold 11/25; bought back 12/1'},
+ {t:'NVDA',name:'NVIDIA',color:'#76b900',shares:0.594576,cost:152.55,sold:'2026-11-25',px:144.65,note:'Sold 11/25; bought back 12/1'},
+ {t:'SPCX',name:'SpaceX',color:'#94a3b8',shares:0.197894,cost:126.33,sold:'2026-11-25',px:116.03,note:'Bought 11/24, sold 11/25'},
+ {t:'TSLA',name:'Tesla',color:'#94a3b8',shares:0.065172,cost:383.6,sold:'2026-11-25',px:364.7,note:'Bought 11/24, sold 11/25'},
+ {t:'ANT',name:'Anthropic',color:'#94a3b8',shares:0.310424,cost:80.535,sold:'2026-11-25',px:77.595,note:'Bought 11/24, sold 11/25'},
+ {t:'SOXS',name:'Direxion 3x Bear Semis (SOXS)',color:'#94a3b8',shares:4.249944,cost:58.8243,sold:'2026-11-27',px:60.14,note:'Bought and sold 11/27'},
+ {t:'PFE',name:'Pfizer',color:'#2563eb',shares:1.205026,cost:29.05,sold:'2026-12-01',px:28.63,note:'Sold 12/1'},
 ];
-// Cash in the account (Robinhood, Nov 12). Deposit on 11/9 was $200. All cash is invested after the 11/12 trades.
-const CASH = 0;
+// Cash in the account (Robinhood ••7267, Dec 1 close).
+const CASH = 0.05;
 
 // Fundamentals snapshot (Nov 5, 2026)
 const PROFILE = {
@@ -552,6 +532,14 @@ Object.assign(PROFILE,{
  'GLPI':{mcap:11.31e9,pe:12.06,pb:2.32,hi:49.95,hiD:'2026-03-02',lo:37.33,loD:'2026-10-05',dy:8.43,avgVol:2.76e6,ceo:'Peter M. Carlino',hq:'Wyomissing, PA',emp:20,fy:2013,sector:'Finance',ind:'REIT (Gaming properties)',desc:'Gaming and Leisure Properties owns casino real estate and leases it to gaming operators under long-term triple-net leases.'},
 });
 
+Object.assign(PROFILE,{
+ 'GRMN':{mcap:56.40e9,pe:27.55,pb:5.79,hi:314.28,hiD:'2026-08-10',lo:193.27,loD:'2025-12-01',dy:1.68,avgVol:.751e6,ceo:'Clifton A. Pemble',hq:'Schaffhausen, Switzerland (operations: Olathe, KS)',emp:23000,fy:1989,sector:'Electronic Technology',ind:'Wearables & GPS devices',desc:'Garmin makes GPS-enabled fitness and outdoor watches, marine electronics, aviation cockpit systems and automotive products.'},
+ 'LLY':{mcap:1296.9e9,pe:45.81,pb:32.59,hi:1475.25,hiD:'2026-11-16',lo:850.51,loD:'2026-04-29',dy:.50,avgVol:3.18e6,ceo:'David A. Ricks',hq:'Indianapolis, IN',emp:50000,fy:1876,sector:'Health Technology',ind:'Pharmaceuticals',desc:'Eli Lilly discovers, develops and sells medicines for diabetes, obesity, oncology, immunology and neuroscience.'},
+ 'HD':{mcap:354.5e9,pe:24.68,pb:19.55,hi:397.63,hiD:'2026-02-12',lo:277.15,loD:'2026-10-01',dy:2.61,avgVol:5.52e6,ceo:'Richard V. McPhail',hq:'Atlanta, GA',emp:472400,fy:1978,sector:'Retail Trade',ind:'Home Improvement Chains',desc:'Home Depot sells building materials and home-improvement products to homeowners and contractors in the US, Canada and Mexico.'},
+ 'TTWO':{mcap:45.06e9,pe:-183.48,pb:12.11,hi:265.94,hiD:'2026-07-07',lo:183.86,loD:'2026-10-30',dy:null,avgVol:5.75e6,ceo:'Strauss H. Zelnick',hq:'New York, NY',emp:12909,fy:1993,sector:'Technology Services',ind:'Video Games',desc:'Take-Two develops and publishes video games through Rockstar Games (Grand Theft Auto, Red Dead), 2K (NBA 2K, Borderlands) and Zynga (mobile).'},
+ 'COST':{mcap:477.6e9,pe:52.01,pb:13.37,hi:1123.67,hiD:'2026-11-17',lo:844.06,loD:'2025-12-16',dy:.53,avgVol:2.70e6,ceo:'Roland M. Vachris',hq:'Issaquah, WA',emp:355000,fy:1983,sector:'Retail Trade',ind:'Warehouse Clubs',desc:'Costco operates membership warehouse stores in the US, Canada and other countries.'},
+});
+
 // [price, prev close] snapshot — replaced by live data when available
 const SNAP = {
  'OKLO':[23.415,24.45],'CBRS':[109.3984,97.75],'RKLB':[60.9,64.07],'BRK.B':[591.22,588.24],'RDW':[7.5099,8.03],'ACIW':[61.45,61.26],
@@ -570,6 +558,8 @@ const SNAP = {
  'PONY':[4.41,4.43],
  'FCX':[59.28,60.45],
 };
+// Dec 1, 2026 official closes [close, Nov 30 close] (override older values above)
+Object.assign(SNAP,{'NVDA':[156.67,152.55],'TTWO':[240.78,237.61],'GRMN':[292.72,287.02],'ATEN':[34.06,33.35],'SPXC':[150.73,147.05],'HD':[355.28,355.29],'LLY':[1376.94,1394.32],'CBRS':[116.77,99.56],'RKLB':[58.19,54.27],'APMD':[17.61,15.86],'AQST':[3.73,3.75],'OKLO':[23.06,21.64],'ACIW':[48.19,50.89],'CGNX':[52.3,49.83],'TER':[248.67,236.6],'SYM':[41.46,39.99],'FLNC':[5.84,5.27],'NRGV':[3.87,3.3],'COST':[1077.06,1079.73]});
 
 // Three NYSE-style tapes
 const TAPES = [
@@ -612,7 +602,13 @@ Object.assign(EARN,{
  'GLPI':[['Q1 25','2025-04-24','pm',.96,.96,1],['Q2 25','2025-07-24','pm',.85,.96,1],['Q3 25','2025-10-30','pm',.83,.97,1],['Q4 25','2026-02-19','pm',.84,.99,1],['Q1 26','2026-04-23','pm',.98,1.02,1],['Q2 26','2026-07-30','pm',1.00,1.03,1],['Q3 26','2026-10-29','pm',1.00,1.04,1],['Q4 26','2027-02-18','pm',1.02,null,0]],
 });
 // Analyst consensus snapshot (Robinhood, Nov 7 2026): [buy, hold, sell, mean target, low, high]
-const ANALYST_AT='Nov 7–12, 2026';
+Object.assign(EARN,{
+ 'GRMN':[['Q1 25','2025-04-30','am',1.67,1.61,1],['Q2 25','2025-07-30','am',1.92,2.17,1],['Q3 25','2025-10-29','am',1.99,1.99,1],['Q4 25','2026-02-18','am',2.39,2.79,1],['Q1 26','2026-04-29','am',1.84,2.08,1],['Q2 26','2026-07-29','am',2.29,2.81,1],['Q3 26','2026-10-28','am',2.38,2.76,1],['Q4 26','2027-02-17','am',3.13,null,0]],
+ 'LLY':[['Q1 25','2025-05-01','am',3.02,3.34,1],['Q2 25','2025-08-07','am',5.60,6.31,1],['Q3 25','2025-10-30','am',5.96,7.02,1],['Q4 25','2026-02-04','am',6.96,7.54,1],['Q1 26','2026-04-30','am',6.85,8.55,1],['Q2 26','2026-08-05','am',6.01,8.38,1],['Q3 26','2026-10-29','am',6.36,7.48,1],['Q4 26','2027-02-03','am',11.23,null,0]],
+ 'HD':[['Q1 25','2025-05-20','am',3.59,3.56,1],['Q2 25','2025-08-19','am',4.70,4.68,1],['Q3 25','2025-11-18','am',3.83,3.74,1],['Q4 25','2026-02-24','am',2.52,2.72,1],['Q1 26','2026-05-19','am',3.41,3.43,1],['Q2 26','2026-08-18','am',4.73,4.92,1],['Q3 26','2026-11-17','am',3.87,3.86,1],['Q4 26','2027-02-23','am',2.81,null,1]],
+ 'TTWO':[['Q4 FY25','2025-05-15','pm',1.08,1.08,1],['Q1 FY26','2025-08-07','pm',-.47,.61,1],['Q2 FY26','2025-11-06','pm',-.19,1.46,1],['Q3 FY26','2026-02-03','pm',-.07,1.23,1],['Q4 FY26','2026-05-21','pm',-.37,.80,1],['Q1 FY27','2026-08-07','am',-.16,.35,1],['Q2 FY27','2026-11-09','pm',-.59,.99,1],['Q3 FY27','2027-02-02','pm',2.28,null,0]],
+});
+const ANALYST_AT='Nov 7–12, 2026 (Dec 1 for held names)';
 const ANALYST={
  'FCX':[18,5,1,80.38,54.5,90],
  'NVDA':[62,10,1,304.87,180,710.29],'PONY':[20,1,0,18.22,10,32.8],
@@ -621,6 +617,7 @@ const ANALYST={
  'GLPI':[15,8,1,48.93,40,63],'BRK.B':[2,3,2,549.08,490.25,628],'OKLO':[13,9,1,56.74,14,100],'CBRS':[13,1,0,276.08,175,325],'RKLB':[21,3,0,103.10,67,150],
  'RDW':[6,4,1,12.72,8,15],'ACIW':[5,2,0,69.75,63,74],'GPOR':[9,8,1,218.07,180,245],'ATEN':[4,2,0,34.50,24,45],'ADUS':[11,2,1,139.92,101,160],'SPXC':[14,2,0,238.43,215,310],
 };
+Object.assign(ANALYST,{'NVDA':[57,14,2,239.63,130,369],'TTWO':[29,0,1,292.00,262,350],'GRMN':[2,8,1,296.17,230,335],'ATEN':[4,2,0,34.17,24,45],'SPXC':[15,0,0,232.08,190,310],'HD':[23,17,0,376.68,310,434],'LLY':[27,4,2,1514.44,940,1720],'CBRS':[12,2,0,201.00,100,280],'RKLB':[21,3,1,90.76,40,111],'AQST':[9,0,0,9.33,6,11],'COST':[26,14,2,1106.66,781,1315]});
 // Recent news, newest first. Each item links to its source.
 const NEWS={
  'RIO':[
@@ -685,7 +682,7 @@ const NEWS={
  'OKLO':[{d:'2026-11-06',t:'Q3 loss of $0.22 a share beat the −$0.26 estimate, its first beat in over a year; stock rose about 23% on the day.',src:'Robinhood earnings & price data',url:''}],
  'ATEN':[{d:'2026-11-05',t:'Q3 EPS $0.31 beat the $0.26 estimate; stock rose about 9% the next day.',src:'Robinhood earnings & price data',url:''}],
 };
-const FIXED_EVENTS = [{d:'2027-03-16',t:'AQST',label:'FDA decision (PDUFA) on Anaphylm',kind:'fda'},{d:'2027-02-28',t:'APMD',label:'FDA decision (PDUFA) on AD109',kind:'fda'},{d:'2026-12-07',t:'PFE',label:'Dividend paid ($0.43/sh); you bought after the 11/6 ex-date, so the next one (~Feb) is yours',kind:'div'},{d:'2026-11-19',t:'CGNX',label:'Ex-dividend · $0.09/sh (pays 12/3)',kind:'div'},{d:'2026-11-13',t:'FSS',label:'Ex-dividend · $0.15/sh (pays 12/1)',kind:'div'}];
+const FIXED_EVENTS = [{d:'2027-03-16',t:'AQST',label:'FDA decision (PDUFA) on Anaphylm · holding through it',kind:'fda'},{d:'2027-02-28',t:'APMD',label:'FDA decision (PDUFA) on AD109 · holding through it',kind:'fda'},{d:'2026-12-11',t:'GRMN',label:'Ex-dividend · $1.05/sh (pays 12/24)',kind:'div'},{d:'2026-12-03',t:'HD',label:'Ex-dividend · $2.33/sh (pays 12/17)',kind:'div'}];
 
 // Hourly closes for the 1W chart (UTC hour stamps), Nov 3–11 snapshot
 const INTRA = {"t":["2026-11-03T15","2026-11-03T16","2026-11-03T17","2026-11-03T18","2026-11-03T19","2026-11-03T20","2026-11-04T15","2026-11-04T16","2026-11-04T17","2026-11-04T18","2026-11-04T19","2026-11-04T20","2026-11-05T15","2026-11-05T16","2026-11-05T17","2026-11-05T18","2026-11-05T19","2026-11-05T20","2026-11-06T15","2026-11-06T16","2026-11-06T17","2026-11-06T18","2026-11-06T19","2026-11-06T20","2026-11-09T15","2026-11-09T16","2026-11-09T17","2026-11-09T18","2026-11-09T19","2026-11-09T20","2026-11-10T15","2026-11-10T16","2026-11-10T17","2026-11-10T18","2026-11-10T19","2026-11-10T20","2026-11-11T15","2026-11-11T16","2026-11-11T17"],"c":{"BRK.B":[557.8,557.62,559.07,558.79,557.717,557.135,571.15,573.08,573.04,574.51,577.735,579.665,583.805,581.1,576.61,576.78,575.0,572.235,572.02,571.52,571.98,574.91,574.134,571.065,565.235,568.38,570.725,574.174,576.775,575.61,578.472,578.49,583.315,584.41,586.03,583.61,576.832,578.26,581.12],"RKLB":[54.36,53.96,54.19,54.06,53.648,54.47,51.38,52.29,52.67,51.97,52.025,52.38,44.45,46.275,45.48,45.66,46.706,45.98,50.24,51.0,50.973,52.09,52.65,53.05,59.57,58.94,58.25,58.39,58.175,58.934,58.955,59.483,60.315,59.76,59.78,62.74,67.64,67.6,67.235],"OKLO":[23.66,23.145,23.185,23.195,23.17,23.5,22.085,22.19,22.36,22.172,22.115,22.2,19.75,19.32,19.015,19.287,19.21,19.195,22.56,23.325,23.28,23.86,23.935,23.565,26.17,26.56,26.86,27.24,27.37,27.188,25.835,25.69,25.067,25.155,25.06,25.14,26.575,26.37,26.755],"CBRS":[101.61,99.625,99.46,99.12,97.96,97.82,92.405,94.33,93.46,91.33,91.428,90.821,79.49,82.75,82.1,82.18,83.83,81.625,86.225,86.55,86.2,89.125,89.825,89.77,95.26,94.18,93.6,94.16,95.493,96.81,93.47,92.82,92.895,91.71,91.42,93.7,102.21,102.475,102.91],"GPOR":[169.0,168.18,168.06,168.438,168.3,166.355,161.42,157.21,158.46,158.57,158.085,159.02,162.825,158.407,157.185,155.505,156.215,155.15,155.625,155.56,153.845,153.305,153.57,150.01,153.455,152.5,153.415,152.06,152.8,155.465,160.09,161.06,161.657,161.5,160.88,161.865,163.805,163.47,163.055],"SPXC":[167.39,165.66,165.17,165.745,164.67,163.55,151.885,154.02,154.13,152.19,152.72,153.39,143.365,143.925,141.505,141.27,141.18,138.42,139.19,140.315,139.955,142.43,142.68,142.86,151.005,151.16,151.13,151.595,151.275,150.75,150.17,148.61,149.085,149.1,149.86,150.1,153.745,154.63,155.455],"ACIW":[58.96,58.92,58.87,59.16,58.92,58.49,59.36,59.1,59.01,58.89,58.91,59.11,62.31,60.165,59.72,59.27,59.525,59.63,58.92,60.37,60.15,60.0,60.08,60.01,60.13,60.782,61.35,61.365,61.42,61.42,61.01,61.27,60.975,61.36,61.11,61.44,61.095,61.26,61.295],"ATEN":[23.93,23.89,24.19,24.2,24.249,24.31,23.775,23.86,23.96,23.775,23.92,23.82,22.565,22.73,22.37,22.26,22.21,22.61,24.83,24.732,24.45,24.57,24.65,24.735,26.228,26.205,26.11,26.32,26.73,27.06,27.255,27.05,27.08,27.53,27.72,27.795,28.79,28.84,28.76],"RDW":[8.135,8.08,8.055,8.043,8.025,8.13,7.575,7.69,7.885,7.69,7.735,7.715,6.12,6.305,6.145,6.2,6.19,6.185,6.741,6.795,6.76,7.03,7.165,7.2,8.09,8.055,8.015,8.035,8.18,8.12,7.899,7.875,7.93,7.929,7.905,8.135,8.67,8.625,8.565],"GLPI":[39.3,39.22,39.16,39.085,39.14,39.19,39.62,39.475,39.445,39.68,39.84,39.83,39.94,39.28,39.21,39.12,39.165,39.43,39.06,38.83,38.83,38.91,38.8,38.89,39.245,39.4,39.48,39.61,39.58,39.44,38.72,38.94,39.13,39.04,39.12,39.24,38.84,39.02,39.03],"RIO":[81.97,81.82,81.86,81.8,81.52,81.63,84.01,84.445,84.575,84.39,84.46,84.56,83.33,84.735,84.02,84.535,84.435,83.16,83.32,84.35,83.81,84.18,83.85,83.72,86.33,86.08,86.08,86.33,86.76,86.38,84.65,84.26,84.33,84.507,84.59,84.55,84.9,84.985,85.06],"PFE":[30.42,30.45,30.43,30.44,30.075,29.98,30.44,30.49,30.585,30.705,30.69,30.79,31.111,30.565,30.4,30.465,30.255,29.87,29.355,29.372,29.18,29.304,29.36,29.39,29.055,29.3,29.455,29.51,29.519,29.24,29.06,29.185,29.185,29.175,29.345,29.36,29.15,29.13,29.28],"AQST":[3.87,3.855,3.845,3.87,3.85,3.87,3.925,3.965,3.995,3.93,3.875,3.785,3.735,3.805,3.755,3.725,3.685,3.655,3.73,3.655,3.592,3.595,3.575,3.605,3.575,3.625,3.605,3.585,3.595,3.535,3.575,3.53,3.515,3.515,3.525,3.51,3.685,3.655,3.6],"APMD":[15.849,15.51,15.695,15.53,15.22,15.035,14.807,14.94,14.96,14.98,15.85,15.22,14.35,14.6,14.43,14.33,14.195,14.16,14.665,14.8,14.96,15.12,15.08,15.11,15.86,15.88,15.765,16.145,16.18,15.78,15.94,15.455,15.51,15.705,15.8,15.8,16.445,16.53,16.695],"CGNX":[59.655,59.735,59.94,59.365,58.48,58.1,54.485,54.77,54.5,53.94,54.71,53.65,48.185,48.25,47.34,47.55,47.83,47.495,48.295,48.413,48.185,48.42,48.175,47.72,51.08,50.64,50.525,50.54,50.355,50.33,49.87,49.265,49.63,50.38,50.65,50.79,52.415,52.85,53.44],"TER":[272.48,269.26,269.54,269.31,266.97,269.31,248.944,255.17,253.855,248.935,248.38,251.03,220.82,220.39,218.655,221.12,220.23,212.54,218.14,218.33,214.82,217.19,218.515,218.21,236.92,239.0,238.35,240.66,242.77,246.18,241.16,238.77,244.155,243.09,244.78,245.27,266.69,271.36,272.26],"NRGV":[3.17,3.125,3.175,3.165,3.165,3.205,3.125,3.21,3.19,3.17,3.185,3.16,2.715,2.829,2.795,2.825,2.845,2.79,2.99,3.065,3.065,3.105,3.125,3.23,3.43,3.38,3.44,3.435,3.48,3.61,3.465,3.38,3.435,3.41,3.5,3.53,3.87,3.935,4.025],"SYM":[38.12,38.05,38.06,38.0,37.62,37.54,36.63,37.61,37.91,37.425,37.445,37.515,33.72,34.79,34.47,35.0,35.46,35.045,36.49,36.39,36.46,36.88,36.92,36.85,39.0,38.45,38.635,38.29,38.465,37.78,36.96,36.65,36.98,37.04,37.165,37.61,37.995,37.92,37.865],"FLNC":[5.48,5.395,5.485,5.505,5.495,5.495,6.259,6.295,6.01,5.958,5.955,5.925,5.225,5.21,5.065,5.125,5.195,5.095,5.25,5.265,5.159,5.27,5.285,5.26,5.27,5.3,5.35,5.325,5.325,5.41,4.955,4.845,4.815,4.825,4.865,4.87,5.205,5.275,5.265]}};
@@ -723,10 +720,14 @@ const SCORE={
  'PFE':{grp:'cyc',st:'5',g:1,s:3,v:'Income with a patent cliff',why:'Revenue flat y/y; 5.8% dividend; patent cliff later this decade.'},
  'PONY':{grp:'bet',st:'2',g:5,s:2,v:'Trade only · exit by ~11/25',why:'Robotaxi revenue +691% (Q2); ~70% of value is cash. Non-US, so trade only.',
    chk:['y','u','w','y','w','u','y','u'],note:'Quick trade per Sam\'s no-long-term-foreign rule.'},
+ 'GRMN':{grp:'core',st:'4',g:3,s:5,v:'Quality compounder (added 12/1)',why:'Q3 revenue +12%, operating income +34%; debt-free; guidance raised twice.'},
+ 'LLY':{grp:'core',st:'4',g:5,s:4,v:'Obesity-drug leader (added 12/1)',why:'EPS beat 7 straight quarters; ~46x trailing earnings.'},
+ 'TTWO':{grp:'core',st:'3→4',stn:3,g:4,s:3,v:'GTA VI ramp',why:'GAAP losses from Zynga write-offs; GTA VI launch drives FY27 bookings guide of $8.0–8.2B.'},
+ 'HD':{grp:'cyc',st:'5',g:2,s:4,v:'Housing-cycle quality + dividend',why:'~2.6% dividend; EPS roughly in line with estimates; tied to housing turnover.'},
  'APMD':{grp:'bet',st:'1',g:0,s:1,v:'FDA decision Feb 28',why:'Binary on AD109 approval; runway into mid-2028.'},
  'AQST':{grp:'bet',st:'1',g:0,s:1,v:'FDA decision Mar 16',why:'Binary on Anaphylm approval; negative book value.'},
 };
-const SCORE_GRP=[['core','🏆 Core compounders','~60% of new money'],['emerging','🚀 Emerging','~25% (CBRS, RKLB) · ~10% (RDW, OKLO) after a milestone'],['cyc','🔁 Cyclical & 💵 Income','~5% cyclicals when out of favor · 0% income'],['bet','🎲 Binary bets & trades','0% · already sized']];
+const SCORE_GRP=[['core','🏆 Core compounders','~60% of new money'],['emerging','🚀 Emerging','~25% (CBRS, RKLB)'],['cyc','🔁 Cyclical & 💵 Income','~5% cyclicals when out of favor · 0% income'],['bet','🎲 Binary bets & trades','0% · already sized']];
 const CHECKS=['Revenue growth >30% and holding','Gross margin rising','Losses shrinking as % of revenue','2+ years of cash or self-funding','Share count growing <5%/yr','Large, growing contracted backlog','Meets or beats its own guidance','No single customer dominates'];
 
 // Cyclical outlook. type: commodity | growth | defensive | event. phase: up | mid | dn
@@ -737,6 +738,10 @@ const CYCLE={
  'TER':{type:'growth',drv:'Chip-testing order waves',phase:'mid',pl:'Peak earnings, stock correcting',out:'Revenue +70% and record margins, but the stock is ~46% off its June high. Test orders come in waves, so the market is pricing a slowdown before it shows up in results.',watch:['Orders / bookings in Q4 report (~Feb 1)','AI chip and memory test demand','Robotics segment']},
  'CGNX':{type:'growth',drv:'Factory spending on new lines',phase:'up',pl:'Early recovery',out:'EPS +61% coming out of a 2024–25 slump. Logistics, EV and electronics automation orders are picking back up.',watch:['Logistics and electronics orders','China demand','Q4 report ~Feb 10']},
  'SPXC':{type:'growth',drv:'Construction and data-center HVAC',phase:'mid',pl:'Mid-cycle, stock reset',out:'EPS +20% and 8 straight beats, but the stock is ~40% off its June high. Data-center cooling orders are the growth driver; non-residential construction is the risk.',watch:['Data-center cooling orders','Non-residential construction','Q4 report ~Feb 23']},
+ 'GRMN':{type:'growth',drv:'Consumer spending on wearables',phase:'up',pl:'Share gains',out:'Watch revenue +16–20% in Q3 while total wearable shipments fell, so growth is from taking share. Consumer recessions hit premium watches.',watch:['Fitness and Outdoor growth','Gross margin without tariff refunds','Q4 report ~Feb 17']},
+ 'HD':{type:'growth',drv:'Housing turnover and remodeling',phase:'dn',pl:'Housing slump',out:'Existing-home sales and big remodels are weak; repair spending is steadier. Lower mortgage rates are the swing factor.',watch:['Mortgage rates','Same-store sales','Q4 report Feb 23']},
+ 'LLY':{type:'defensive',drv:'Drug demand (obesity, diabetes)',out:'Demand does not depend on the economy; pricing policy is the risk.'},
+ 'TTWO':{type:'event',drv:'GTA VI launch and online mode'},
  'PFE':{type:'defensive',drv:'Steady drug demand',out:'Holds up in recessions; the risk is patents, not the economy.'},
  'GLPI':{type:'defensive',drv:'Long-term leases with rent escalators',out:'Rent comes in regardless of the economy; rising interest rates are the main pressure.'},
  'ACIW':{type:'defensive',drv:'Recurring payment processing',out:'Banks keep processing payments in any economy.'},
@@ -744,7 +749,7 @@ const CYCLE={
  'CBRS':{type:'event',drv:'Company-specific: contracts, 2027 ramp'},'RKLB':{type:'event',drv:'Company-specific: launches, Neutron'},'RDW':{type:'event',drv:'Company-specific: defense/space contracts'},
  'OKLO':{type:'event',drv:'Company-specific: licensing'},'PONY':{type:'event',drv:'Company-specific: earnings, China headlines'},'APMD':{type:'event',drv:'FDA decision'},'AQST':{type:'event',drv:'FDA decision'},
 };
-const AI_LINKED=['NVDA','TER','FCX','CBRS','SPXC','ATEN','OKLO'];
+const AI_LINKED=['NVDA','CBRS','SPXC','ATEN'];
 
 // =====================================================================
 //  STATE & PERSISTENCE

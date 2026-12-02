@@ -1,6 +1,6 @@
 # HANDOFF: Long-Term Portfolio Dashboard
 
-This note lets a fresh session pick up the dashboard work without the old chat. It's current as of **Nov 11, 2026**.
+This note lets a fresh session pick up the dashboard work without the old chat. It's current as of **Dec 1, 2026** (holdings rebuilt to account ••7267 at the Dec 1 close).
 
 ## What it is
 - **`portfolio.html`**: Sam's long-term portfolio dashboard. It's one self-contained HTML file with no build step. Live at https://samuelborus-sketch.github.io/Catalyst-Dashboard/portfolio.html
@@ -10,6 +10,14 @@ This note lets a fresh session pick up the dashboard work without the old chat. 
   - tabs: Dashboard · Holdings · Risk Register · Allocation · Calendar · Journal
   - per-stock pages: Overview · Risk & Mitigants · Thesis & Catalysts · Valuation · Position
 - It covers Sam's **long-term Robinhood account ••7267** (individual, default account). The trading agent uses a separate MCP account (••6604); this dashboard doesn't cover it.
+
+## State on Dec 1, 2026 (official close)
+- Account ••7267: **$968.60** ($968.55 in 11 stocks + $0.05 cash). Cost $940.96, unrealized +$27.59 (+2.9%).
+- Held: NVDA 17.7%, TTWO 12.6%, GRMN 12.6%, ATEN 10.0%, SPXC 10.0%, HD 10.0%, LLY 9.7%, CBRS 6.4%, RKLB 5.2%, APMD 2.9%, AQST 2.8%.
+- Prospects (in `HOLDINGS` with `shares:0`, so no weight): ACIW, CGNX, FLNC, NRGV, COST, OKLO, SYM, TER.
+- Sold Nov 23–Dec 1 (in `CLOSED`): NVDA (all, later rebought), FCX, PONY, RDW, RKLB/SPXC/CBRS/HD (rebought 12/1), TER, CGNX, OKLO, ACIW, GPOR, GLPI, SPCX/TSLA/ANT (1-day trades), SOXS (same-day), PFE (12/1). Realized on these: about −$43.60 at average cost.
+- Sam's calls: hold APMD and AQST through their FDA dates (2/28, 3/16). NVDA is above the 15% single-stock cap proposed on OracleofOmaha #78 (still proposed).
+- Notes and handoffs now also live in the OracleofOmaha repo (`long-term-portfolio/`).
 
 ## Files
 | File | What |
